@@ -1,0 +1,22 @@
+Terraform Main
+
+terraform {
+  required_providers {
+    azurerm = {
+      source = "hashicorp/azurerm"
+      version = "~> 4.8.0"
+    }
+  }
+  backend "azurerm" {
+      resource_group_name  = "tfstate-day04"     ###Aqui elegir una SA para el backend. Se debe crear antes
+      storage_account_name = "day0414025"
+      container_name       = "tfstate"
+      key                  = "demo.terraform.tfstate"
+  }
+  required_version = ">= 1.9.0"
+}
+
+provider "azurerm" {
+  features {
+      } 
+}
